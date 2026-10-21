@@ -2,8 +2,8 @@
 
 Run a [teloxide] bot as a [Cloudflare Worker]. The `#[bot]` attribute macro
 generates the webhook entrypoint (secret-token check, update parsing,
-dispatcher cache) around the function where you build your bot. A complete,
-deployable bot is in [`examples/json_dump`](examples/json_dump).
+dispatcher cache) around the function where you build your bot. You can find
+some example bots in [`examples`](examples).
 
 Optional cargo features: `distribution` (per-chat serialization with Durable
 Objects) and `storage` (dialogue storage in D1).

@@ -1,0 +1,12 @@
+[package]
+name = "echo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+teloxide = { git = "https://github.com/YouKnow-sys/teloxide", branch = "wasm", default-features = false, features = ["cache-me"] }
+teloxide-cf-worker = { path = "../../crates/teloxide-cf-worker" }
