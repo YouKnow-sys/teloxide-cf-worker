@@ -100,7 +100,7 @@ async fn worker_fetch(
                 return durable::forward(&env, binding, &key, bytes).await;
             }
             let dp = get_dp(&env).await?;
-            dispatch_with_timeout(dp, update).await;
+            dispatch_with_timeout(dp, update).await?;
             Response::empty()
         }
         _ => Response::error("not found", 404),
@@ -148,12 +148,19 @@ pub fn parse_update(bytes: &[u8]) -> worker::Result<teloxide::types::Update> {
     })
 }
 
-pub(crate) async fn dispatch_with_timeout(dp: &dyn DispatchDyn, update: Update) {
+pub(crate) async fn dispatch_with_timeout(
+    dp: &dyn DispatchDyn,
+    update: Update,
+) -> worker::Result<()> {
     let timer = std::pin::pin!(worker::Delay::from(HANDLER_TIMEOUT));
-    if let Either::Right(_) = select(dp.dispatch_update(update), timer).await {
-        worker::console_error!(
-            "teloxide-cf-worker: handler exceeded {}s and was cancelled; the update was acknowledged",
-            HANDLER_TIMEOUT.as_secs()
-        );
+    match select(dp.dispatch_update(update), timer).await {
+        Either::Left((result, _)) => result,
+        Either::Right(_) => {
+            worker::console_error!(
+                "teloxide-cf-worker: handler exceeded {}s and was cancelled; the update was acknowledged",
+                HANDLER_TIMEOUT.as_secs()
+            );
+            Ok(())
+        }
     }
 }

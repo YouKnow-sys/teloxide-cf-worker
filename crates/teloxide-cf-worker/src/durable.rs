@@ -101,7 +101,7 @@ impl worker::DurableObject for TeloxideUpdateDistributor {
         let bytes = req.bytes().await?;
         let update = runtime::parse_update(&bytes)?;
 
-        runtime::dispatch_with_timeout(dp, update).await;
+        runtime::dispatch_with_timeout(dp, update).await?;
         Response::empty()
     }
 }

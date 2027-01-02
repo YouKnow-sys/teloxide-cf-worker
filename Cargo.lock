@@ -276,8 +276,9 @@ dependencies = [
 
 [[package]]
 name = "dptree"
-version = "0.5.1"
-source = "git+https://github.com/teloxide/dptree?rev=004c5e0#004c5e0724d6fc81d966276c593c2f0dcefcad17"
+version = "0.6.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "84753594875aa8d797f8c88301df94c6a6aec06ad60088c9f767c29082cd835d"
 dependencies = [
  "colored",
  "futures",
@@ -317,6 +318,16 @@ checksum = "437cfb75878119ed8265685c41a115724eae43fb7cc5a0bf0e4ecc3b803af1c4"
 dependencies = [
  "autocfg",
  "scopeguard",
+]
+
+[[package]]
+name = "errno"
+version = "0.3.15"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776"
+dependencies = [
+ "libc",
+ "windows-sys",
 ]
 
 [[package]]
@@ -1289,6 +1300,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
+name = "signal-hook-registry"
+version = "1.4.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e8688983a5d291cd2220e0f2823aa7b29a2c221ae7066b5815408ea3a3808a34"
+dependencies = [
+ "errno",
+ "libc",
+]
+
+[[package]]
 name = "slab"
 version = "0.4.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1413,7 +1434,7 @@ checksum = "07dd1d452d2c3dc94a4e1c5c3c9a3cc88c2ef5926674b75881e454c4dc3a14c4"
 [[package]]
 name = "teloxide"
 version = "0.17.0"
-source = "git+https://github.com/YouKnow-sys/teloxide?branch=wasm#e0ed6e43f6550e4a72bc144fa0e2a0d56cddbc9f"
+source = "git+https://github.com/YouKnow-sys/teloxide?rev=d4da2f7#d4da2f7b312b868e2575f1b249a5b9cc1464d030"
 dependencies = [
  "aquamarine",
  "bytes",
@@ -1462,7 +1483,7 @@ dependencies = [
 [[package]]
 name = "teloxide-core"
 version = "0.13.0"
-source = "git+https://github.com/YouKnow-sys/teloxide?branch=wasm#e0ed6e43f6550e4a72bc144fa0e2a0d56cddbc9f"
+source = "git+https://github.com/YouKnow-sys/teloxide?rev=d4da2f7#d4da2f7b312b868e2575f1b249a5b9cc1464d030"
 dependencies = [
  "bitflags 2.13.2",
  "bytes",
@@ -1570,6 +1591,7 @@ dependencies = [
  "libc",
  "mio",
  "pin-project-lite",
+ "signal-hook-registry",
  "socket2",
  "windows-link 0.101.0",
 ]
@@ -1583,7 +1605,6 @@ dependencies = [
  "futures-core",
  "pin-project-lite",
  "tokio",
- "tokio-util",
 ]
 
 [[package]]

@@ -8,5 +8,5 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-teloxide = { git = "https://github.com/YouKnow-sys/teloxide", branch = "wasm", default-features = false, features = ["cache-me"] }
+teloxide = { git = "https://github.com/YouKnow-sys/teloxide", rev = "d4da2f7", default-features = false, features = ["cache-me"] }
 teloxide-cf-worker = { path = "../../crates/teloxide-cf-worker" }

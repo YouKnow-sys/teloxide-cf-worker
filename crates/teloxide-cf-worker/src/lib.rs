@@ -63,7 +63,10 @@ use teloxide::types::Update;
 
 #[doc(hidden)]
 pub trait DispatchDyn {
-    fn dispatch_update(&self, update: Update) -> Pin<Box<dyn Future<Output = ()> + '_>>;
+    fn dispatch_update(
+        &self,
+        update: Update,
+    ) -> Pin<Box<dyn Future<Output = worker::Result<()>> + '_>>;
 }
 
 impl<R, Err, Key> DispatchDyn for Dispatcher<R, Err, Key>
@@ -72,8 +75,15 @@ where
     Err: Send + Sync + 'static,
     Key: std::hash::Hash + Eq + Clone + Send,
 {
-    fn dispatch_update(&self, update: Update) -> Pin<Box<dyn Future<Output = ()> + '_>> {
-        Box::pin(self.dispatch_one(update))
+    fn dispatch_update(
+        &self,
+        update: Update,
+    ) -> Pin<Box<dyn Future<Output = worker::Result<()>> + '_>> {
+        Box::pin(async move {
+            self.dispatch_one(update)
+                .await
+                .map_err(|e| worker::Error::from(e.to_string()))
+        })
     }
 }
 
